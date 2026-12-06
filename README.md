@@ -17,7 +17,7 @@ output where possible.
 
 | Path | What it is |
 |---|---|
-| `docs/FORMAT.md` | The `.ALL` floppy format reference (Gianluca Cacace's reverse-engineering, with the sequencer sections left untouched) |
+| `docs/FORMAT.md` | The `.ALL` floppy format reference (Gianluca Cacace's reverse-engineering, with the sequencer sections left untouched, see [gem-ws-to-midi](https://github.com/gcacace/gem-ws-to-midi) ) |
 | `docs/FORMAT-extended.md` | The same document extended with the decoded non-sequencer sections: Sounds, Drum kit map, Setups, and the SysEx memory-dump transport format |
 | `tools/ws2_all_to_syx_transform.py` | Python converter: `.ALL` ↔ `.syx` (SysEx memory dump), both directions |
 | `tools/ws2-all-to-syx-transform.pl` | The original Perl converter: `.ALL` → `.syx` |
