@@ -136,7 +136,7 @@ addresses.
 | `000C` | 128 x 32 | [Sounds](#sounds) |
 | `100C` | `200` | Apparently uninitialised memory |
 | `120C` | 88 x 4 | [Drum kit map](#drum-kit-map) |
-| `136C` | 6 | Setups section header |
+| `136C` | 6 | Globals section header |
 | `1372` | 128 x 96 | [Setups](#setups) (globals; record *i* at `1372 + 60·i`, name at record + `59`) |
 | `4372` | 142 | Undecoded |
 | `4400` | 6 | Sequencer section header |
