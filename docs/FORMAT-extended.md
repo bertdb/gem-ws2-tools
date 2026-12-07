@@ -11,7 +11,7 @@
 
 This document describes the files that **GEM (General Music) WS1, WS2, WS3
 and WS400** arranger workstations write to floppy disk, as far as they have
-been reverse-engineered for [gem-ws-to-midi](README.md) and [gem-ws2-tools](gem-ws2-tools). It
+been reverse-engineered for [gem-ws-to-midi](https://github.com/gcacace/gem-ws-to-midi/blob/main/README.md) and [gem-ws2-tools](https://github.com/bertdb/gem-ws2-tools). It
 also explains how each part was worked out, and lists what is still unknown.
 
 No official documentation was available. Everything here was deduced from
