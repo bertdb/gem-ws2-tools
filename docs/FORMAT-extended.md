@@ -29,7 +29,7 @@ memory.
 - [Memory layout](#memory-layout)
 - [Sounds](#sounds)
 - [Drum kit map](#drum-kit-map)
-- [Setups](#setups)
+- [Globals](#globals)
 - [Song and style directories](#song-and-style-directories)
 - [Start pointers](#start-pointers)
 - [Song chains](#song-chains)
@@ -137,7 +137,7 @@ addresses.
 | `100C` | `200` | Apparently uninitialised memory |
 | `120C` | 88 x 4 | [Drum kit map](#drum-kit-map) |
 | `136C` | 6 | Globals section header |
-| `1372` | 128 x 96 | [Setups](#setups) (globals; record *i* at `1372 + 60·i`, name at record + `59`) |
+| `1372` | 128 x 96 | [Globals](#globals) (global presets; record *i* at `1372 + 60·i`, name at record + `59`) |
 | `4372` | 142 | Undecoded |
 | `4400` | 6 | Sequencer section header |
 | `4406` | 32 | Unknown table (`E0`, `E1`, ... `FF` in the factory state) |
@@ -191,18 +191,19 @@ step.
 
 Sounds 0-31 and 32-127 come with factory names (GRAND P, PIANO, RHODX, ...,
 DRUMS at 31, DRUMKIT at 127); users can edit and rename them, and some disks
-use the names as notes ("Taste", "32 oder").
+use the names as notes ("Taste", "32 oder"). The first 32 sounds can be 
+selected from the front panel, those are rarely renamed.
 
 Gcacace's converter maps sound names to General MIDI programs. A renamed sound is
 matched to the most similar named sound in the same dump, by comparing the
 parameter bytes (at most 8 may differ). It doesn't use the decoded parameter 
-fields yet, as that information is more recent.
+fields yet, as the converter predates this analysis.
 
 ## Drum kit map
 
-Note: The programmable drumkit was not available in the original WS2 firmware.
-It was added with a firmware update (performed by replacing a chip on the 
-motherboard). PS this upgrade also enabled the MIDI SysEx dump functionality.
+Note: The programmable drumkit was not available in the original WS2 firmware 
+version 1.00. Firmware update 1.10 has it, as well as the MIDI SysEx dump 
+functionality. Firmware updates were done by replacing a chip on the motherboard
 This means that there may be old .ALL files that have missing information in this 
 data location. 
 
@@ -322,8 +323,8 @@ each record (record + `59`).
 |---|---|
 | 0-31 | Real time / live playing (can be called up using front panel buttons), demo factory names "Welcome", "Love", ... |
 | 32-63 | One per song slot: the sounds loaded when song slot *s* plays (record 32 + *s*) |
-| 64-95 | One per user style: the sounds of user style *k* (record 64 + *k*) |
-| 96-127 | One per built-in style |
+| 64-95 | One per user style: the sounds of user style *u* (record 64 + *u*) |
+| 96-127 | One per built-in style *b* (records 96 + *b*) |
 
 Record layout (record-relative):
 
@@ -398,7 +399,8 @@ names and scales are per type. Decoded so far:
   cutoff in `+4e`; mix in `+4f`.
 
 Songs that contain no program changes play with the sounds of their 
-corresponding global. 
+corresponding global: selecting the corresponding global is implied at
+the start of a song or style.
 
 ## Song and style directories
 
@@ -486,7 +488,7 @@ Remarks:
   family doesn't send note-off velocity.
 - **Program changes** use the keyboard's sound numbers (31 = DRUMS,
   127 = DRUMKIT). A song recorded with a style starts with program changes
-  setting the style's sounds.
+  setting the corresponding global's sounds.
 - **Other controllers** seen: 1 (modulation), 64 (sustain pedal), 112, 123,
   126, 127. The manual lists CC 111 and 112 as General Music reserved CCs.
   CC 123 is All notes off. CC 126 and 127 set mono and poly operation.
@@ -496,15 +498,16 @@ Remarks:
 There is no fixed track assignment in the WS2. The styles use part A for 
 drums and part B for bass. A global, a song or a pattern can use part A 
 for any instrument. There are 5 tracks in the sequencer, but the 
-WS sends common and effect messages over other MIDI channels as well: a
-program change on the effect1 MIDI channel changes the effect1 type.
+WS sends common and effect messages over other MIDI channels as well: e.g. 
+a program change on the effect1 MIDI channel changes the effect1 type.
 
 | Track | Use |
 |---|---|
 | 0 | Drums (converted through a [drum kit map](#drum-kit-map)) |
 | 1 | Bass |
-| 2-4 | Chords and melody |
-| 7 | Usually a layered second voice doubling another track; its controllers are stored on channel 5. In some songs a separate part (left-hand chords) |
+| 2-4 | Other instruments. For chords and melody |
+| 5-6 | Effect 1 and 2 channels |  
+| 7 | Common chords track. Song patterns using styles can record the chords played. Linked to the "common" MIDI channel. |
 
 ## Styles
 
@@ -527,6 +530,10 @@ seventh, and so on.
 
 Most dumps still contain the 32 factory user styles (named after the built-in
 styles), which contain only drum patterns.
+
+Note: the style analysis here is probably incomplete: according to the manual, each 
+style is made up of *six* patterns: Intro, Fill, End, Major, Minor, and 7th.
+The behaviour of the instrument confirms this.
 
 ---
 
