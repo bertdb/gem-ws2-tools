@@ -1,0 +1,71 @@
+Agogo Hi
+Agogo Lw
+Bd Gate
+Bd Jazz
+B.Drum 1
+Bells
+Bongo 1
+Bongo 2
+Brush 1
+Brush 2
+Brush 3
+Cabasa
+Claps
+Claves
+Conga 1
+Conga 2
+Conga 3
+Conga 4
+Cowbell
+Crash 1
+Crash 2
+El.Tom 1
+El.Tom 2
+El.Tom 3
+Guiro
+HaaVoice
+HiHat 1
+HiHat 2
+HiHatFt
+HiHatOp
+Metro 1
+Metro 2
+Quica Hi
+Quica Lw
+Ride Cy
+RideCup
+Rim Shot
+S.Drum 1
+SdFusion
+Sd Gate
+SdJazz 1
+SdJazz 2
+Sd Noise
+Shot
+Splash
+Tamb Acc
+TambSoft
+TomRmBig
+TomRm Hi
+TomRm Lw
+TomRm Md
+Tom1 Hi
+Tom1 Lw
+Tom1 Md
+Timba Hi
+Timba Lw
+Triangle
+Vib Slap
+Vox Bd
+Vox Boom
+Vox Hoh
+Vox HH 1
+Vox HH 2
+Vox Spoo
+VoxTomHi
+VoxTomLw
+Vox Tap
+Vox Tip
+Vox Tta
+Whiloop
+WoodBlk
