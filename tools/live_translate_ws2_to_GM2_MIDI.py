@@ -82,18 +82,18 @@ velocitySwitch = 105
 
 drummap={
             # undocumented, below keyboard range of WS2, copy of:
-        21 : 37, # kit 1 C
-        22 : 37, # kit 1 C#
-        23 : 37, # kit 1 D
+        21 : 35, # kit 1 C
+        22 : 38, # kit 1 C#
+        23 : 38, # kit 1 D
             # undocumented, below keyboard range of WS2, copy of:
-        24 : 37, # kit 1 D#
-        25 : 37, # kit 1 E
-        26 : 37, # kit 1 F
-        27 : 37, # kit 1 F#
-        28 : 37, # kit 1 G
-        29 : 37, # kit 1 G#
-        30 : 37, # kit 1 A
-        31 : 37, # kit 1 A#
+        24 : 38, # kit 1 D#
+        25 : 48, # kit 1 E
+        26 : 47, # kit 1 F
+        27 : 69, # kit 1 F#
+        28 : 45, # kit 1 G
+        29 : 54, # kit 1 G#
+        30 : 41, # kit 1 A
+        31 : 56, # kit 1 A#
         32 : 37, # kit 1 B
         33 : 35, # kit 2 C
         34 : 38, # kit 2 C#
@@ -108,8 +108,8 @@ drummap={
         42 : 69, # CABASA
         43 : 45, # TOM ROOM 3
         44 : 54, # TAMBOURINE SHORT / LONG 
-        45 : 41,  # TOM ROOM 4
-        46 : 44, # COWBELL
+        45 : 41, # TOM ROOM 4
+        46 : 56, # COWBELL
         47 : 37, # RIMSHOT
             # kit 2
         48 : 35, # BD - JAZZ
